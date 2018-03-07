@@ -3,9 +3,7 @@ Domain Modeling is a library that is intended to facilitate Domain Driven Design
 
 
 ## Event Sourcing
-
+* Event Store
 
 ## CRUD
-### Mongo DB
-### Cosmos DB
-## Asp Net Core
+* Cosmos DB
