@@ -1,4 +1,4 @@
-## Aggregate
+# Aggregate
 >  A DDD aggregate is a cluster of domain objects that can be treated as a single unit. An example may be an order and its line-items, these will be separate objects, but it's useful to treat the order (together with its line items) as a single aggregate.
 > *-Martain Fowler*
 
@@ -28,15 +28,15 @@ Example (*The Question aggregate from the Questionable application.*):
     }
 
 
-### Loading Aggregates
+## Loading Aggregates
 Aggregates should always be loaded in their entirety prior to modifying it's state. This allows you to fully validate that no business rules are broken before and after the change is applied to the aggregate's state as well as allowing for to assert that the state of the aggregate has not changed since those validation have occurred. If it is a performance constrain to load the aggregate it is recommended that you reassess how your aggregate is stored or where the true aggregate root lies.
 To load an aggregate into your application use an `IAggregateRepository<TAggregate>`. This will allow you to load either a new aggregate or load the state of an existing aggregate. 
 
-### Modifying Aggregates
+## Modifying Aggregates
 
 Depends on if you are doing CRUD or Event Sourcing
 
-### Saving Aggregates
+## Saving Aggregates
 
 All aggregates loaded using `IAggregateRepository<TAggregate>` are wrapped in an `IAggregate<TAggregate>` to allow for the state changes on the aggregate to be saved back once processing is completed.
 Example:
@@ -48,8 +48,8 @@ Example:
       await question.SaveAsync();
     }
 
-## Domain Event
-### Creating a Domain Event
-### Recording a Domain Event
-### Processing a Domain Event
-## Command
+# Domain Event
+## Creating a Domain Event
+## Recording a Domain Event
+## Processing a Domain Event
+# Command
