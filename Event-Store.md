@@ -1,4 +1,4 @@
-# Stream Naming Convention in Event Store
+# Stream Naming Convention
 Determines how the stream name for an aggregate will be determined.
 
 ## Literal Stream Naming
@@ -6,7 +6,7 @@ This will use the assembly type name as the stream category and follow with the 
 
 For example the `Question` aggregate with id `00cb368e-2a38-4a85-b0dd-3d2136f851c1` would have the stream: `Question-00cb368e-2a38-4a85-b0dd-3d2136f851c1`
 
-# Event Type Naming Convention in Event Store
+# Event Type Naming Convention
 Determines how the determine the event type name for an event that is created on a stream. It is also used to determine the .NET type to deserialize an event into.
 
 ## Fully Qualified Type Naming
