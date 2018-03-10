@@ -1,15 +1,15 @@
-# Aggregate
 >  A DDD aggregate is a cluster of domain objects that can be treated as a single unit. An example may be an order and its line-items, these will be separate objects, but it's useful to treat the order (together with its line items) as a single aggregate.
 > *-Martain Fowler*
 
-All aggregates in your application should inherit from `AggregateRoot`. 
-*Note: It is enforced that all aggregates be identified by a GUID.*
+To create an aggregate you will inherit from `AggregateRoot`.
 
-Example (*The Question aggregate from the Questionable application.*):
+*Note: Currently it is enforced that all aggregates be identified by a GUID and have a default constructor.*
+
+### Example
 
     public class Question : AggregateRoot
     {
-	  public Guid UserId { get; set; }
+      public Guid UserId { get; set; }
       public string Title { get; set; }
       public string Description { get; set; }
       public int Likes { get; set; }
@@ -26,10 +26,11 @@ Example (*The Question aggregate from the Questionable application.*):
         public string Description { get; set; }
       }
     }
-
+(*The Question aggregate from the Questionable application.*)
 
 ## Loading Aggregates
 Aggregates should always be loaded in their entirety prior to modifying it's state. This allows you to fully validate that no business rules are broken before and after the change is applied to the aggregate's state as well as allowing for to assert that the state of the aggregate has not changed since those validation have occurred. If it is a performance constrain to load the aggregate it is recommended that you reassess how your aggregate is stored or where the true aggregate root lies.
+
 To load an aggregate into your application use an `IAggregateRepository<TAggregate>`. This will allow you to load either a new aggregate or load the state of an existing aggregate. 
 
 ## Modifying Aggregates
@@ -47,3 +48,5 @@ Example:
       // Processing Omitted
       await question.SaveAsync();
     }
+
+[Back to: Domain Modeling Basics](https://github.com/JFouts/domainmodeling/wiki/DomainModelingBasics)
