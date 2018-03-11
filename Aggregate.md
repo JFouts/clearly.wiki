@@ -49,4 +49,4 @@ Example:
       await question.SaveAsync();
     }
 
-[Back to: Domain Modeling Basics](https://github.com/JFouts/domainmodeling/wiki/DomainModelingBasics)
+[Back to: Domain Modeling Basics](https://github.com/JFouts/domainmodeling/wiki/Domain-Modeling-Basics)
