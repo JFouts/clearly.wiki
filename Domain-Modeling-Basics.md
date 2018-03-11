@@ -10,7 +10,9 @@ An actor interacts with the Domain by issuing Commands. The Domain may reject a 
   
 ### Aggregate
 A grouping of domain events, typically aligned with an instance of a set of domain object.
-  
+
+[Using Aggregates in Domain Modeling](https://github.com/JFouts/domainmodeling/wiki/Aggregate)
+
 #### Domain Event
 Something of significance that happened in the Domain. Associated with some Aggregate
    
