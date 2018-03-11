@@ -26,12 +26,22 @@ To create an aggregate you will inherit from `AggregateRoot`.
         public string Description { get; set; }
       }
     }
-(*The Question aggregate from the Questionable application.*)
+_(The Question aggregate from the Questionable application.)_
 
 ## Loading Aggregates
 Aggregates should always be loaded in their entirety prior to modifying it's state. This allows you to fully validate that no business rules are broken before and after the change is applied to the aggregate's state as well as allowing for to assert that the state of the aggregate has not changed since those validation have occurred. If it is a performance constrain to load the aggregate it is recommended that you reassess how your aggregate is stored or where the true aggregate root lies.
 
 To load an aggregate into your application use an `IAggregateRepository<TAggregate>`. This will allow you to load either a new aggregate or load the state of an existing aggregate. 
+
+### Example
+
+    var question = await _aggregateRepository.RetrieveAsync(command.QuestionId);
+
+_(Existing Aggregate)_
+
+    var question = _aggregateRepository.Instantiate(command.QuestionId);
+
+_(New Aggregate)_
 
 ## Modifying Aggregates
 
