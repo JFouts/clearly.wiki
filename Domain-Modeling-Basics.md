@@ -9,7 +9,9 @@ A self contained independent business unit. Typically any given bounded context 
 An actor interacts with the Domain by issuing Commands. The Domain may reject a command if it does not satisfy the current business rules. It may also accept the command and in turn cause one or more Domain Events.
   
 ### Aggregate
-A grouping of domain events, typically aligned with an instance of a set of domain object.
+An aggregate is a model consisting of a grouping of domain objects (entities and or value objects). The aggregate is represented as a whole and is the single access point for the manipulation of the under lying domain objects. An Aggregate has an identifying value that is use to reference a particular aggregate throughout the domain. *For example: A Customer may be an aggregate in some domain, and each customer is referred to by their customer id number.*
+
+When an event sourcing approach is taken, domain events occur in relation to a particular aggregate and the state of an aggregate is determined by replaying all such events.
 
 [Using Aggregates in Domain Modeling](https://github.com/JFouts/domainmodeling/wiki/Aggregate)
 
