@@ -3,8 +3,10 @@
 The domain encapsulates your entire business model.
 
 ## Bounded Context
-A self contained independent business unit. Typically any given bounded context is required for the Domain to properly function, however any other Bounded Context could operate independently without another.
- 
+A self contained independent business unit. Typically any given bounded context is required for the Domain to properly function, however any other Bounded Context could operate independently without another. 
+
+*For Example: In an eCommerce domain, the shipping and logistical distribution of a customer's order has independent concerns from the shopping experience the customer has when placing the order. That is a strong indication that these are separate bounded context, despite the fact that without both the eCommerce domain is not fully functioning.*
+
 ### Command
 An actor interacts with the Domain by issuing Commands. The Domain may reject a command if it does not satisfy the current business rules. It may also accept the command and in turn cause one or more Domain Events.
   
