@@ -43,14 +43,21 @@ _(Existing Aggregate)_
 
 _(New Aggregate)_
 
+### Exceptional Cases
+
+* The requested Aggregate was not found. - The identifier for the Aggregate did not match any known Aggregate.
+* The Aggregate that was requested to be created already exists. - A request was made to create a new Aggregate, but the identifier that was used already matches a known Aggregate.
+* System error - A system related error occurred
+
 ## Modifying Aggregates
 
-Depends on if you are doing CRUD or Event Sourcing
+
 
 ## Saving Aggregates
 
-All aggregates loaded using `IAggregateRepository<TAggregate>` are wrapped in an `IAggregate<TAggregate>` to allow for the state changes on the aggregate to be saved back once processing is completed.
-Example:
+All aggregates loaded using `IAggregateRepository<TAggregate>` are wrapped in an `IAggregate<TAggregate>` to allow for the state changes on the aggregate to be saved back once processing is completed. Invoke the `SaveAsync` method on the `IAggregate<TAggregate>` to save any such changes.
+
+### Example
 
     public async Task ExecuteAsync(AnswerQuestionCommand command)
     {
@@ -58,5 +65,10 @@ Example:
       // Processing Omitted
       await question.SaveAsync();
     }
+
+### Exceptional Cases
+
+* Aggregate already modified - The Aggregate has been modified since it was last retrieved
+* System error - A system related error occurred
 
 [Back to: Domain Modeling Basics](https://github.com/JFouts/domainmodeling/wiki/Domain-Modeling-Basics)
